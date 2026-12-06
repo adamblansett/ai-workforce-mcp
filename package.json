@@ -1,0 +1,49 @@
+{
+  "name": "@adamblansett/ai-workforce-mcp",
+  "version": "1.0.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "description": "Zero-dependency CLI and stdio MCP gateway connecting Claude, Cursor, Windsurf, and Antigravity to Adam Blansett's 17 self-hosted Phase 1-3 AI Workforce APIs with explicit 409 HITL approval interception and SSRF protection.",
+  "type": "module",
+  "main": "./src/gateway.mjs",
+  "bin": {
+    "ai-workforce": "bin/cli.mjs",
+    "ai-workforce-mcp": "bin/mcp.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "smithery.yaml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/cli.mjs",
+    "mcp": "node bin/mcp.mjs",
+    "check": "node --check bin/cli.mjs && node --check bin/mcp.mjs && node --check src/registry.mjs && node --check src/gateway.mjs && node --check src/mcp.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adamblansett/ai-workforce-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "ai-agents",
+    "hitl",
+    "self-hosted",
+    "fastapi",
+    "cli"
+  ],
+  "author": {
+    "name": "Adam Blansett",
+    "url": "https://adamblansett.com"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/adamblansett/ai-workforce-mcp",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
