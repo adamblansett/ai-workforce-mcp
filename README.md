@@ -1,5 +1,9 @@
 # ai-workforce-mcp
 
+[![npm version](https://img.shields.io/npm/v/@adamblansett/ai-workforce-mcp.svg)](https://www.npmjs.com/package/@adamblansett/ai-workforce-mcp)
+[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-active-brightgreen)](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.adamblansett/ai-workforce-mcp)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 > Zero-dependency CLI and stdio MCP gateway connecting Claude Desktop, Cursor, Windsurf, and Antigravity to Adam Blansett's 17 self-hosted Phase 1–3 AI Workforce platforms with explicit HTTP `409` Human-in-the-Loop (HITL) approval interception and SSRF guards.
 
 ## Exposed MCP Tools (`stdio`)
