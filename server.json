@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.adamblansett/ai-workforce-mcp",
+  "description": "Stdio MCP gateway for 17 self-hosted AI Workforce APIs with 409 HITL interception.",
+  "repository": {
+    "url": "https://github.com/adamblansett/ai-workforce-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@adamblansett/ai-workforce-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "--mcp"
+        }
+      ]
+    }
+  ]
+}
