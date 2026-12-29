@@ -1,4 +1,4 @@
-export const WORKFORCE_AGENTS = [
+const RAW_WORKFORCE_AGENTS = [
   {
     slug: "ai-sdr",
     name: "AI Sales Development Representative",
@@ -137,18 +137,61 @@ export const WORKFORCE_AGENTS = [
   },
 ];
 
-export function resolveAgentBaseUrl(agent) {
-  let envMap = {};
-  if (process.env.AI_WORKFORCE_URLS) {
-    try {
-      const parsed = JSON.parse(process.env.AI_WORKFORCE_URLS);
-      if (parsed && typeof parsed === "object") envMap = parsed;
-    } catch {
-      // ignore invalid JSON override and fall back cleanly
-    }
+const DEFAULT_AGENT_ENDPOINTS = {
+  workersSchedulePath: "/api/v1/workers/schedule",
+  workersRunPathPrefix: "/api/v1/workers/tasks",
+  metricsPath: "/metrics",
+};
+
+export const WORKFORCE_AGENTS = RAW_WORKFORCE_AGENTS.map((agent) => ({
+  ...DEFAULT_AGENT_ENDPOINTS,
+  ...agent,
+}));
+
+export const PLATFORM_ORCHESTRATOR = {
+  slug: "ai-workforce-platform",
+  name: "AI Workforce Platform Orchestrator",
+  phase: "Phase 3",
+  defaultPort: 8090,
+  envVar: "AI_WORKFORCE_PLATFORM_URL",
+  healthPath: "/health",
+  metricsPath: "/metrics",
+  dlqPath: "/api/v1/dlq",
+  auditVerifyPath: "/api/v1/audit/verify",
+  handoffsPathPrefix: "/api/v1/handoffs",
+  supportedWorkflows: [
+    "procurement-to-finance",
+    "compliance-to-governance",
+    "qa-to-it-admin",
+  ],
+  description:
+    "Signed HMAC-SHA256 inter-agent event handoffs, DLQ management, SHA-256 audit chain, and Prometheus metrics.",
+};
+
+function readUrlEnvMap() {
+  if (!process.env.AI_WORKFORCE_URLS) return {};
+  try {
+    const parsed = JSON.parse(process.env.AI_WORKFORCE_URLS);
+    if (parsed && typeof parsed === "object") return parsed;
+  } catch {
+    // ignore invalid JSON override and fall back cleanly
   }
+  return {};
+}
+
+export function resolveAgentBaseUrl(agent) {
+  const envMap = readUrlEnvMap();
   const slugEnvKey = `AI_${agent.slug.replace(/^ai-/, "").replace(/-/g, "_").toUpperCase()}_URL`;
   const configured = envMap[agent.slug] || process.env[slugEnvKey] || `http://127.0.0.1:${agent.defaultPort}`;
+  return String(configured).replace(/\/+$/, "");
+}
+
+export function resolvePlatformBaseUrl() {
+  const envMap = readUrlEnvMap();
+  const configured =
+    envMap[PLATFORM_ORCHESTRATOR.slug] ||
+    process.env[PLATFORM_ORCHESTRATOR.envVar] ||
+    `http://127.0.0.1:${PLATFORM_ORCHESTRATOR.defaultPort}`;
   return String(configured).replace(/\/+$/, "");
 }
 
