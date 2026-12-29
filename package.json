@@ -1,11 +1,11 @@
 {
   "name": "@adamblansett/ai-workforce-mcp",
-  "version": "1.0.2",
+  "version": "1.2.0",
   "mcpName": "io.github.adamblansett/ai-workforce-mcp",
   "publishConfig": {
     "access": "public"
   },
-  "description": "Zero-dependency CLI and stdio MCP gateway connecting Claude, Cursor, Windsurf, and Antigravity to Adam Blansett's 17 self-hosted Phase 1-3 AI Workforce APIs with explicit 409 HITL approval interception and SSRF protection.",
+  "description": "Zero-dependency CLI and stdio MCP gateway connecting Claude, Cursor, Windsurf, and Antigravity to Adam Blansett's 17 self-hosted Phase 1-3 AI Workforce APIs and ai-workforce-platform orchestrator with worker scheduling, Prometheus metrics, signed handoffs, 409 HITL interception, and SSRF protection.",
   "type": "module",
   "main": "./src/gateway.mjs",
   "bin": {
