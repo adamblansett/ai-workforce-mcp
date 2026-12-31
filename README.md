@@ -6,6 +6,9 @@
 
 > Zero-dependency CLI and stdio MCP gateway connecting Claude Desktop, Cursor, Windsurf, and Antigravity to Adam Blansett's 17 self-hosted Phase 1–3 AI Workforce platforms and the `ai-workforce-platform` orchestrator — with worker scheduling, Prometheus `/metrics` scraping, HMAC-SHA256 (`v1=`) signed handoffs, explicit HTTP `409` Human-in-the-Loop (HITL) approval interception, and SSRF guards.
 
+> **Important MCP Gateway Disclaimer (Review Permissions & Downstream Actions):**
+> `ai-workforce-mcp`—a CLI and stdio MCP gateway connecting AI clients to self-hosted AI Workforce platforms—is provided **"as is"**, without warranty of any kind, under the MIT License. Users are solely responsible for tenant isolation, secret management, HITL approval enforcement, SSRF allowlists, and regulatory compliance across connected downstream services.
+
 ## Exposed MCP Tools (`stdio` — 11 tools)
 
 | Tool | What it does |
