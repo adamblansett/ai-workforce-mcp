@@ -8,6 +8,8 @@
 
 > **Important MCP Gateway Disclaimer (Review Permissions & Downstream Actions):**
 > `ai-workforce-mcp`—a CLI and stdio MCP gateway connecting AI clients to self-hosted AI Workforce platforms—is provided **"as is"**, without warranty of any kind, under the MIT License. Users are solely responsible for tenant isolation, secret management, HITL approval enforcement, SSRF allowlists, and regulatory compliance across connected downstream services.
+> **AI & Automated Output Notice:** AI models and automated tools can make mistakes—outputs may be inaccurate, incomplete, outdated, or hallucinated and do not constitute financial, investment, accounting, tax, legal, or other professional advice. Always verify results independently with a qualified professional before acting or relying on them.
+> **No Liability (Use at Your Own Risk):** Neither the author nor any contributors shall be held liable for any direct, indirect, incidental, consequential, financial, or other damages, losses, penalties, or decisions arising from the use of or reliance on this software or its outputs.
 
 ## Exposed MCP Tools (`stdio` — 11 tools)
 
